@@ -175,8 +175,11 @@ const retry = () => start()
 
 const resetView = () => {
   viewer.value.resetTurntableRotation()
-  viewer.value.cameraOrbit = 'auto auto auto'
-  viewer.value.fieldOfView = 'auto'
+  // Make model-viewer apply its starting values again. The target matters too:
+  // two fingers, a right-button drag or a single tap all move it.
+  viewer.value.requestUpdate('cameraTarget')
+  viewer.value.requestUpdate('cameraOrbit')
+  viewer.value.requestUpdate('fieldOfView')
   viewer.value.jumpCameraToGoal()
 }
 
