@@ -255,6 +255,8 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useAppKitAccount } from '@reown/appkit/vue'
 
+useHead({ title: 'NFT Generator' })
+
 const eip155Account = useAppKitAccount({ namespace: 'eip155' })
 const isConnected = computed(() => eip155Account.value.isConnected)
 const address = computed(() => eip155Account.value.address)
