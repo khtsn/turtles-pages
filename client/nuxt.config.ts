@@ -44,6 +44,9 @@ export default defineNuxtConfig({
   ssr: false,
   devtools: { enabled: true },
   app: {
+    // Not the default /_nuxt/: some browsers stored the HTML page under file names
+    // there and would show a blank page again if those names came back.
+    buildAssetsDir: '/_nuxt/v2/',
     head: {
       title: 'Home',
       titleTemplate: '%s - Turtle On Cronos',
