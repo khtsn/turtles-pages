@@ -166,11 +166,6 @@ const menus = reactive([
     href: '/mint-turtle',
   },
   {
-    title: '3D Turtles',
-    to: '/turtles-3d',
-    href: '/turtles-3d',
-  },
-  {
     title: 'Earning',
     to: '/earning-turtle',
     href: '/earning-turtle',
