@@ -1,3 +1,4 @@
+import { readFile, writeFile } from 'node:fs/promises'
 import vuetify from 'vite-plugin-vuetify'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 
@@ -18,10 +19,34 @@ export default defineNuxtConfig({
         config.plugins.push(vuetify({ autoImport: true }))
       })
     },
+    // On Vercel, answer a missing /_nuxt/ file with an uncached 404. Without this
+    // it gets the HTML page with the one-year cache header, and a browser that
+    // loads the site during a release can keep a blank page. Nitro 2.14 adds the
+    // same rule itself, so remove this after upgrading.
+    (_options, nuxt) => {
+      nuxt.hook('nitro:init', (nitro) => {
+        if (nitro.options.preset !== 'vercel') return
+        nitro.hooks.hook('compiled', async () => {
+          const path = `${nitro.options.output.dir}/config.json`
+          const config = JSON.parse(await readFile(path, 'utf8'))
+          const index = config.routes.findIndex(route => route.handle === 'filesystem')
+          if (index === -1) throw new Error('No filesystem route in the Vercel build config')
+          config.routes.splice(index + 1, 0, {
+            src: '/_nuxt(.*)',
+            status: 404,
+            headers: { 'cache-control': 'no-store' },
+          })
+          await writeFile(path, JSON.stringify(config, null, 2))
+        })
+      })
+    },
   ],
   ssr: false,
   devtools: { enabled: true },
   app: {
+    // Not the default /_nuxt/: some browsers stored the HTML page under file names
+    // there and would show a blank page again if those names came back.
+    buildAssetsDir: '/_nuxt/v2/',
     head: {
       title: 'Home',
       titleTemplate: '%s - Turtle On Cronos',
