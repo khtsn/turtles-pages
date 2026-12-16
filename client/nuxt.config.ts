@@ -61,7 +61,7 @@ export default defineNuxtConfig({
     vue: {
       template: {
         compilerOptions: {
-          isCustomElement: tag => tag.startsWith('quilleditor'),
+          isCustomElement: tag => tag.startsWith('quilleditor') || tag === 'model-viewer',
         },
       },
     },

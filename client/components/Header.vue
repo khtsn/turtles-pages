@@ -166,6 +166,11 @@ const menus = reactive([
     href: '/mint-turtle',
   },
   {
+    title: '3D Turtles',
+    to: '/turtles-3d',
+    href: '/turtles-3d',
+  },
+  {
     title: 'Earning',
     to: '/earning-turtle',
     href: '/earning-turtle',
@@ -213,6 +218,17 @@ const menus = reactive([
 
 .menu:hover {
   color: rgb(var(--v-theme-primary));
+}
+
+@media (min-width: 1280px) and (max-width: 1919px) {
+  .menu-group {
+    margin-left: 1.5rem;
+    gap: clamp(10px, 1.2vw, 20px);
+  }
+  .menu {
+    margin-right: 0;
+    white-space: nowrap;
+  }
 }
 
 .wallet-info {
